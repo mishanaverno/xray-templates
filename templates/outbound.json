@@ -1,0 +1,30 @@
+[
+    {
+        "protocol": "freedom",
+        "tag": "direct"
+    },
+    {
+        "protocol": "blackhole",
+        "tag": "block"
+    },
+    {
+        "protocol": "wireguard",
+        "tag": "warp",
+        "settings": {
+            "secretKey": "${CF_SECRET}",
+            "address": [
+                "${CF_ADDRESSv4}",
+                "${CF_ADDRESSv6}"
+            ],
+            "peers": [
+            {
+                "endpoint": "${CF_ENDPOINT}",
+                "publicKey": "${CF_PUBLIC}"
+            }
+            ],
+            "mtu": 1280,
+            "workers": 2,
+            "domainStrategy": "ForceIP"
+        }
+    }
+]
